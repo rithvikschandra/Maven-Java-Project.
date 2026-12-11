@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${recipe.title}">Recipe</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><header class="topbar"><a class="brand" th:href="@{/}">Gather <span>&amp;</span> Graze</a><a class="back" th:href="@{/}">← All recipes</a></header>
+<main class="detail"><div class="detail-photo" th:if="${recipe.imageUrl != null and !recipe.imageUrl.isBlank()}"><img th:src="${recipe.imageUrl}" th:alt="${recipe.title}"></div>
+<p class="eyebrow" th:text="${recipe.category}">CATEGORY</p><h1 th:text="${recipe.title}">Recipe title</h1><p class="meta" th:text="'Prep ' + ${recipe.prepMinutes} + ' min  ·  Cook ' + ${recipe.cookMinutes} + ' min'">Time</p>
+<div class="detail-grid"><section><h2>Ingredients</h2><ul class="lines"><li th:each="line : ${#strings.arraySplit(recipe.ingredients, '\n')}" th:text="${line}"></li></ul></section><section><h2>Method</h2><ol class="lines"><li th:each="line : ${#strings.arraySplit(recipe.instructions, '\n')}" th:text="${line}"></li></ol></section></div>
+<div class="actions"><a class="add-btn" th:href="@{/recipes/{id}/edit(id=${recipe.id})}">Edit recipe</a><form th:action="@{/recipes/{id}/delete(id=${recipe.id})}" method="post" onsubmit="return confirm('Delete this recipe?')"><button class="delete-btn">Delete</button></form></div>
+</main></body></html>

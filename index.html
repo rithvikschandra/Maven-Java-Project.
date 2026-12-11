@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gather &amp; Graze | Recipe book</title><link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar"><a class="brand" th:href="@{/}">Gather <span>&amp;</span> Graze</a><a class="add-btn" th:href="@{/recipes/new}">＋ Add a recipe</a></header>
+<main>
+  <section class="hero"><p class="eyebrow">GOOD FOOD, SHARED OFTEN</p><h1>Your next favourite<br><em>starts in the kitchen.</em></h1>
+    <p class="intro">A little inspiration for whatever is in your fridge.</p>
+    <form class="search" th:action="@{/}" method="get"><input name="q" th:value="${q}" placeholder="Search recipes or categories…"><button>Search</button></form>
+  </section>
+  <section class="recipes"><div class="section-head"><div><p class="eyebrow">THE COMMUNITY COOKBOOK</p><h2>Recipes to try</h2></div><span class="count" th:text="${recipes.size()} + ' recipes'">0 recipes</span></div>
+    <div class="grid" th:if="${!recipes.isEmpty()}">
+      <article class="recipe-card" th:each="recipe : ${recipes}">
+        <a class="photo" th:href="@{/recipes/{id}(id=${recipe.id})}">
+          <img th:if="${recipe.imageUrl != null and !recipe.imageUrl.isBlank()}" th:src="${recipe.imageUrl}" th:alt="${recipe.title}">
+          <div class="placeholder" th:if="${recipe.imageUrl == null or recipe.imageUrl.isBlank()}">✳</div>
+        </a>
+        <div class="card-body"><span class="tag" th:text="${recipe.category}">Category</span><h3><a th:href="@{/recipes/{id}(id=${recipe.id})}" th:text="${recipe.title}">Recipe title</a></h3>
+          <p class="meta" th:text="'Prep ' + ${recipe.prepMinutes} + ' min  ·  Cook ' + ${recipe.cookMinutes} + ' min'">Prep · Cook</p></div>
+      </article>
+    </div>
+    <div class="empty" th:if="${recipes.isEmpty()}"><div>🥑</div><h3>No recipes found just yet</h3><p>Try another search, or be the first to share something delicious.</p><a class="add-btn" th:href="@{/recipes/new}">Add the first recipe</a></div>
+  </section>
+</main>
+<footer>Made for people who love to eat well. <span>Gather &amp; Graze © 2026</span></footer>
+</body></html>

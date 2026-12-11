@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${pageTitle}">Recipe</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><header class="topbar"><a class="brand" th:href="@{/}">Gather <span>&amp;</span> Graze</a><a class="back" th:href="@{/}">← Back to recipes</a></header>
+<main class="form-main"><p class="eyebrow">PASS IT AROUND</p><h1 th:text="${pageTitle}">Share a recipe</h1><p class="intro">The best recipes are the ones we share.</p>
+<form class="recipe-form" th:object="${recipe}" th:action="${recipe.id == null} ? @{/recipes} : @{/recipes/{id}(id=${recipe.id})}" method="post">
+  <label>Recipe name<input th:field="*{title}" placeholder="e.g. Creamy tomato orzo"><small class="error" th:errors="*{title}"></small></label>
+  <label>Category<input th:field="*{category}" placeholder="e.g. Vegetarian, Dessert, Breakfast"><small class="error" th:errors="*{category}"></small></label>
+  <div class="two"><label>Prep time (minutes)<input type="number" min="1" th:field="*{prepMinutes}"><small class="error" th:errors="*{prepMinutes}"></small></label><label>Cook time (minutes)<input type="number" min="1" th:field="*{cookMinutes}"><small class="error" th:errors="*{cookMinutes}"></small></label></div>
+  <label>Image URL <span class="optional">(optional)</span><input th:field="*{imageUrl}" placeholder="https://…"><small class="error" th:errors="*{imageUrl}"></small></label>
+  <label>Ingredients <span class="hint">One ingredient per line works best</span><textarea rows="6" th:field="*{ingredients}" placeholder="1 cup pasta&#10;2 cloves garlic&#10;…"></textarea><small class="error" th:errors="*{ingredients}"></small></label>
+  <label>Method / instructions<textarea rows="8" th:field="*{instructions}" placeholder="Tell us how to make it…"></textarea><small class="error" th:errors="*{instructions}"></small></label>
+  <button class="submit-btn">Save recipe</button>
+</form></main></body></html>
